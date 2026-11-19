@@ -22,6 +22,8 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(authorize -> authorize
                 .requestMatchers(
+                    "/login",
+                    "/login/**",
                     "/register",
                     "/error",
                     "/css/**",
@@ -33,10 +35,39 @@ public class SecurityConfig {
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form
+                .loginPage("/login")
+                .loginProcessingUrl("/login")
+                
                 .defaultSuccessUrl("/", true)
+                .failureHandler((request, response, exception) -> {
+                    String area = request.getParameter("loginArea");
+                    if (!"agent".equals(area) && !"admin".equals(area)) {
+                        area = "user";
+                    }
+                    response.sendRedirect(request.getContextPath()
+                            + "/login/" + area + "?error");
+                })
                 .permitAll()
             )
-          .logout(logout -> logout.permitAll());
+            .exceptionHandling(exceptions -> exceptions
+                .authenticationEntryPoint((request, response, exception) -> {
+                    String path = request.getRequestURI()
+                            .substring(request.getContextPath().length());
+                    String loginPage = "/login";
+                    if (path.startsWith("/agent/")) {
+                        loginPage = "/login/agent";
+                    } else if (path.startsWith("/user/")) {
+                        loginPage = "/login/user";
+                    } else if (path.startsWith("/admin/")) {
+                        loginPage = "/login/admin";
+                    }
+                    response.sendRedirect(request.getContextPath() + loginPage);
+                })
+            )
+            .logout(logout -> logout
+                .logoutSuccessUrl("/login?logout")
+                .permitAll()
+            );
 
         return http.build();
     }

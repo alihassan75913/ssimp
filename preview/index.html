@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | SSIMP</title>
+    <link rel="stylesheet" href="css/ssimp.css">
+</head>
+<body>
+<div class="preview-notice">Layout preview · sign-in is disabled <a href="index.html">Sign in</a><a href="login-error.html">Incorrect password</a><a href="signed-out.html">Signed out</a><a href="logout.html">Log out</a></div><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+    <div class="shell header-inner">
+        <a href="index.html" class="brand">
+            <span class="brand-name">SSIMP</span>
+            <span class="brand-caption">Service support</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html" aria-current="page">Sign in</a>
+        </nav>
+        <div class="header-actions">
+            <a href="#" class="button button-quiet" data-preview-registration="true">Create account</a>
+        </div>
+    </div>
+</header>
+<main id="main-content" class="shell page">
+    <div class="auth-layout">
+        <section class="auth-intro">
+            <p class="eyebrow">Support portal</p>
+            <h1>Welcome back.</h1>
+            <p>Sign in with the email address you used for your SSIMP account.</p>
+        </section>
+        <section class="panel panel-padded auth-card" aria-labelledby="login-heading">
+            <h2 id="login-heading">Sign in</h2>
+            <p class="required-note">Enter your email address and password.</p>
+            <form method="post">
+                <div class="field">
+                    <label for="username">Email address</label>
+                    <input type="email" id="username" name="username" autocomplete="username" inputmode="email" maxlength="255" placeholder="you@example.com" required>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password" required>
+                </div>
+                <button class="button button-wide" type="submit">Sign in</button>
+            </form>
+            <p class="auth-switch">Need an account? <a href="#" data-preview-registration="true">Create one</a></p>
+        </section>
+    </div>
+</main>
+<footer class="shell site-footer">
+    <span>SSIMP</span>
+    <span>Smart Service Support and Issue Management Platform</span>
+</footer>
+<script>
+document.querySelector('form').addEventListener('submit', function (event) {
+    event.preventDefault();
+    alert('This is a layout preview. Sign in using your running SSIMP app.');
+});
+document.querySelectorAll('[data-preview-registration]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+        event.preventDefault();
+        alert('The Create account link opens your existing registration page in the running app.');
+    });
+});
+</script></body>
+</html>

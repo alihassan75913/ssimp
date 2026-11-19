@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit a ticket | SSIMP</title>
+    <link rel="stylesheet" href="../src/main/resources/static/css/ssimp.css">
+</head>
+<body>
+<div class="preview-notice">Layout preview · sample data · forms do not save <a href="index.html">Home</a><a href="register.html">Registration</a><a href="empty-tickets.html">Empty ticket list</a><a href="ticket-form-error.html">Validation message</a></div><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+    <div class="shell header-inner">
+        <a href="index.html" class="brand"><span class="brand-name">SSIMP</span><span class="brand-caption">Service support</span></a>
+        <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="my-tickets.html">My tickets</a><a href="ticket-form.html" aria-current="page">Submit a ticket</a></nav>
+        <div class="header-actions"><a href="#" class="button button-quiet" data-preview-only="true">Log out</a></div>
+    </div>
+</header>
+<main id="main-content" class="shell page">
+    <div class="page-heading">
+        <p class="eyebrow">New request</p>
+        <h1>Submit a ticket</h1>
+        <p>Tell us what went wrong and what you have already tried.</p>
+    </div>
+    <div class="request-layout">
+        <form class="panel panel-padded" method="post">
+            <p class="required-note">All fields are required.</p>
+            <div class="field">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" maxlength="150" required placeholder="Briefly describe the issue" value="Printer shows as offline">
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label for="categoryId">Category</label>
+                    <select id="categoryId" name="categoryId" required>
+                <option value="">Choose a category</option>
+                <option value="1">Internet</option><option value="2">Email</option><option value="3" selected>Printer</option><option value="4">Account Access</option></select>
+                </div>
+                <div class="field">
+                    <label for="priority">Priority</label>
+                    <select id="priority" name="priority" required>
+                <option value="LOW">Low</option>
+                <option value="NORMAL" selected>Normal</option>
+                <option value="HIGH">High</option>
+            </select>
+                </div>
+            </div>
+            <div class="field">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="6" maxlength="5000" required placeholder="Describe the problem and anything you have tried so far."></textarea>
+            </div>
+            <div class="form-actions">
+                <button class="button" type="submit">Submit ticket</button>
+                <a class="button button-secondary" href="my-tickets.html">Cancel</a>
+            </div>
+        </form>
+        <aside class="help-panel" aria-labelledby="suggestions-heading">
+            <p class="eyebrow">Quick checks</p>
+            <h2 id="suggestions-heading">Try these steps</h2>
+            <div id="suggestions-box" hidden>
+                <ol id="suggestion-list">
+        <li data-category-id="1" hidden="">Check that Wi-Fi is turned on or that your network cable is connected.</li><li data-category-id="2" hidden="">Check that your internet connection is working.</li><li data-category-id="3" hidden="">Check that the printer is switched on and has paper.</li><li data-category-id="4" hidden="">Check that you are using the correct email address and that Caps Lock is off.</li><li data-category-id="1" hidden="">Try opening another website to check whether the problem affects more than one site.</li><li data-category-id="2" hidden="">If you cannot sign in, check that you entered your email address correctly.</li><li data-category-id="3" hidden="">Check that the correct printer is selected before printing.</li><li data-category-id="4" hidden="">If the message says your account is locked or disabled, include that message in your ticket.</li></ol>
+                <p class="help-footer">If the problem continues, submit your ticket.</p>
+            </div>
+            <p class="suggestions-empty">Choose a category to see the suggested steps.</p>
+        </aside>
+    </div>
+</main>
+<footer class="shell site-footer">
+    <span>SSIMP</span>
+    <span>Smart Service Support and Issue Management Platform</span>
+</footer>
+<script>
+    const categorySelect = document.getElementById("categoryId");
+    const suggestionsBox = document.getElementById("suggestions-box");
+    const suggestionItems = document.querySelectorAll("#suggestion-list li");
+
+    function updateSuggestions() {
+        let hasSuggestions = false;
+
+        suggestionItems.forEach(function (item) {
+            const matchesCategory =
+                item.dataset.categoryId === categorySelect.value;
+
+            item.hidden = !matchesCategory;
+
+            if (matchesCategory) {
+                hasSuggestions = true;
+            }
+        });
+
+        suggestionsBox.hidden = !hasSuggestions;
+    }
+
+    categorySelect.addEventListener("change", updateSuggestions);
+    updateSuggestions();
+</script>
+<script>
+document.querySelectorAll("form").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        alert("This is a layout preview. Use your running SSIMP app to save changes.");
+    });
+});
+document.querySelectorAll("[data-preview-only]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+        event.preventDefault();
+        alert("Sign-in and logout run in your SSIMP app.");
+    });
+});
+</script></body>
+</html>

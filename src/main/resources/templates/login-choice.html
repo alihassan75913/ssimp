@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | SSIMP</title>
+    <link rel="stylesheet" href="/css/ssimp.css" th:href="@{/css/ssimp.css}">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+    <div class="shell header-inner">
+        <a href="/login" class="brand"><span class="brand-name">SSIMP</span><span class="brand-caption">Service support</span></a>
+        <nav class="main-nav" aria-label="Main navigation"><a href="/login" aria-current="page">Sign in</a></nav>
+        
+    </div>
+</header>
+<main id="main-content" class="shell page">
+    <section class="page-heading">
+        <p class="eyebrow">Support portal</p>
+        <h1>Sign in to SSIMP</h1>
+        <p>Choose the account you use.</p>
+    </section>
+    <p class="alert success" th:if="${param.logout != null}" role="status">You have been signed out.</p>
+    <div class="action-grid">
+        <section class="panel action-card">
+            <span class="card-label">For users</span>
+            <h2>User sign in</h2>
+            <p>Submit a support request and follow your tickets.</p>
+            <a class="button" href="/login/user" th:href="@{/login/user}">Sign in as a user</a>
+        </section>
+        <section class="panel action-card">
+            <span class="card-label">For support staff</span>
+            <h2>Support agent sign in</h2>
+            <p>Open the queue and read support requests.</p>
+            <a class="button" href="/login/agent" th:href="@{/login/agent}">Sign in as an agent</a>
+        </section>
+    </div>
+    <p class="auth-switch"><a href="/login/admin" th:href="@{/login/admin}">Administrator sign in</a></p>
+</main>
+<footer class="shell site-footer">
+    <span>SSIMP</span>
+    <span>Smart Service Support and Issue Management Platform</span>
+</footer>
+</body>
+</html>

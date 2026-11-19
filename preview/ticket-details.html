@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket details | SSIMP</title>
+    <link rel="stylesheet" href="../src/main/resources/static/css/ssimp.css">
+</head>
+<body>
+<div class="preview-notice">Layout preview · sample data · forms do not save <a href="index.html">Home</a><a href="register.html">Registration</a><a href="empty-tickets.html">Empty ticket list</a><a href="ticket-form-error.html">Validation message</a></div><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+    <div class="shell header-inner">
+        <a href="index.html" class="brand"><span class="brand-name">SSIMP</span><span class="brand-caption">Service support</span></a>
+        <nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="my-tickets.html" aria-current="page">My tickets</a><a href="ticket-form.html">Submit a ticket</a></nav>
+        <div class="header-actions"><a href="#" class="button button-quiet" data-preview-only="true">Log out</a></div>
+    </div>
+</header>
+<main id="main-content" class="shell page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="my-tickets.html">My tickets</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Ticket #<span>1</span></span>
+    </nav>
+    <div class="page-heading">
+        <p class="eyebrow">Ticket details</p>
+        <h1>Printer issues</h1>
+    </div>
+    <div class="details-layout">
+        <section class="panel panel-padded description-panel">
+            <h2>Description</h2>
+            <p class="description">The printer has paper but will not print.
+
+I checked the power and selected the correct printer.</p>
+        </section>
+        <aside class="panel panel-padded" aria-labelledby="summary-heading">
+            <h2 id="summary-heading">Ticket summary</h2>
+            <dl class="meta-list">
+                <div class="meta-item">
+                    <dt>Category</dt>
+                    <dd>Printer</dd>
+                </div>
+                <div class="meta-item">
+                    <dt>Priority</dt>
+                    <dd><span class="badge priority-HIGH">HIGH</span></dd>
+                </div>
+                <div class="meta-item">
+                    <dt>Status</dt>
+                    <dd><span class="badge status-NEW">NEW</span></dd>
+                </div>
+                <div class="meta-item">
+                    <dt>Submitted</dt>
+                    <dd>2026-10-28 22:55</dd>
+                </div>
+                <div class="meta-item">
+                    <dt>Last updated</dt>
+                    <dd>2026-10-28 22:55</dd>
+                </div>
+            </dl>
+        </aside>
+    </div>
+</main>
+<footer class="shell site-footer">
+    <span>SSIMP</span>
+    <span>Smart Service Support and Issue Management Platform</span>
+</footer>
+
+<script>
+document.querySelectorAll("form").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        alert("This is a layout preview. Use your running SSIMP app to save changes.");
+    });
+});
+document.querySelectorAll("[data-preview-only]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+        event.preventDefault();
+        alert("Sign-in and logout run in your SSIMP app.");
+    });
+});
+</script></body>
+</html>

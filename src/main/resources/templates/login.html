@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign in | SSIMP</title>
+    <title th:text="${loginHeading + ' | SSIMP'}">Sign in | SSIMP</title>
     <link rel="stylesheet" href="/css/ssimp.css" th:href="@{/css/ssimp.css}">
 </head>
 <body>
@@ -15,9 +15,9 @@
             <span class="brand-caption">Service support</span>
         </a>
         <nav class="main-nav" aria-label="Main navigation">
-            <a href="/login" th:href="@{/login}" aria-current="page">Sign in</a>
+            <a th:href="@{/login/{area}(area=${loginArea})}" aria-current="page" th:text="${loginHeading}">Sign in</a>
         </nav>
-        <div class="header-actions">
+        <div class="header-actions" th:if="${loginArea == 'user'}">
             <a href="/register" th:href="@{/register}" class="button button-quiet">Create account</a>
         </div>
     </div>
@@ -26,11 +26,11 @@
     <div class="auth-layout">
         <section class="auth-intro">
             <p class="eyebrow">Support portal</p>
-            <h1>Welcome back.</h1>
-            <p>Sign in with the email address you used for your SSIMP account.</p>
+            <h1 th:text="${introHeading}">Welcome back.</h1>
+            <p th:text="${introText}">Sign in with your SSIMP account.</p>
         </section>
         <section class="panel panel-padded auth-card" aria-labelledby="login-heading">
-            <h2 id="login-heading">Sign in</h2>
+            <h2 id="login-heading" th:text="${loginHeading}">Sign in</h2>
             <p class="required-note">Enter your email address and password.</p>
             <p class="alert error" th:if="${param.error != null}" role="alert">
                 We couldn't sign you in. Check your email and password.
@@ -39,6 +39,7 @@
                 You have been signed out.
             </p>
             <form th:action="@{/login}" method="post">
+                <input type="hidden" name="loginArea" th:value="${loginArea}">
                 <div class="field">
                     <label for="username">Email address</label>
                     <input type="email" id="username" name="username"
@@ -52,7 +53,8 @@
                 </div>
                 <button class="button button-wide" type="submit">Sign in</button>
             </form>
-            <p class="auth-switch">Need an account? <a href="/register" th:href="@{/register}">Create one</a></p>
+            <p class="auth-switch" th:if="${loginArea == 'user'}">Need an account? <a href="/register" th:href="@{/register}">Create one</a></p>
+            <p class="auth-switch"><a href="/login" th:href="@{/login}">Choose another account type</a></p>
         </section>
     </div>
 </main>

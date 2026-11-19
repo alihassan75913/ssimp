@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create an account | SSIMP</title>
+    <link rel="stylesheet" href="../src/main/resources/static/css/ssimp.css">
+</head>
+<body>
+<div class="preview-notice">Layout preview · sample data · forms do not save <a href="index.html">Home</a><a href="register.html">Registration</a><a href="empty-tickets.html">Empty ticket list</a><a href="ticket-form-error.html">Validation message</a></div><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+    <div class="shell header-inner">
+        <a href="index.html" class="brand"><span class="brand-name">SSIMP</span><span class="brand-caption">Service support</span></a>
+        <nav class="main-nav" aria-label="Main navigation"><a href="register.html" aria-current="page">Create account</a></nav>
+        <div class="header-actions"><a href="#" class="button button-quiet" data-preview-only="true">Sign in</a></div>
+    </div>
+</header>
+<main id="main-content" class="shell page">
+    <div class="auth-layout">
+        <section class="auth-intro">
+            <p class="eyebrow">Welcome to SSIMP</p>
+            <h1>A place to ask for help and follow up.</h1>
+            <p>Create an account to submit a support ticket and check its status.</p>
+            <ul class="feature-list">
+                <li><span class="feature-dot" aria-hidden="true">1</span>Describe the problem</li>
+                <li><span class="feature-dot" aria-hidden="true">2</span>Try the suggested steps</li>
+                <li><span class="feature-dot" aria-hidden="true">3</span>Keep track of your tickets</li>
+            </ul>
+        </section>
+        <section class="panel panel-padded auth-card" aria-labelledby="register-heading">
+            <h2 id="register-heading">Create an account</h2>
+            <p class="required-note">All fields are required.</p>
+            <form method="post">
+                <div class="field">
+                    <label for="fullName">Full name</label>
+                    <input type="text" id="fullName" name="fullName" maxlength="100" autocomplete="name" required placeholder="Your full name" value="">
+                </div>
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" maxlength="255" autocomplete="email" required placeholder="you@example.com" value="">
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" minlength="8" maxlength="72" autocomplete="new-password" aria-describedby="password-help" required>
+                    <p class="field-help" id="password-help">Use at least 8 characters.</p>
+                </div>
+                <button class="button button-wide" type="submit">Create account</button>
+            </form>
+            <p class="auth-switch">Already have an account? <a href="#" data-preview-only="true">Sign in</a></p>
+        </section>
+    </div>
+</main>
+<footer class="shell site-footer">
+    <span>SSIMP</span>
+    <span>Smart Service Support and Issue Management Platform</span>
+</footer>
+
+<script>
+document.querySelectorAll("form").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        alert("This is a layout preview. Use your running SSIMP app to save changes.");
+    });
+});
+document.querySelectorAll("[data-preview-only]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+        event.preventDefault();
+        alert("Sign-in and logout run in your SSIMP app.");
+    });
+});
+</script></body>
+</html>

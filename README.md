@@ -1,19 +1,22 @@
 # SSIMP
 
 Smart Service Support and Issue Management Platform  
-Ali Hassan COMP495
+Ali Hassan  
+COMP495
 
-## October 16–30
+I'm building this website for my COMP495 project. It lets users report IT problems and check their support tickets. Users can register, log in, and log out.
 
-I worked on the ticket form and the pages for viewing tickets. Users can now submit a ticket, see their own tickets in a list, and open one to read the details and check its status. The tickets are saved in MySQL.
+## November 1 to 15
 
-The form asks for a title, category, priority, and description. I also added troubleshooting tips for Internet, Email, Printer, and Account Access problems. These are saved tips from the database. I haven't added the local AI part yet.
+I worked on the support agent pages. Agents can now see tickets from all users in one list, with the newest tickets at the top. They can open a ticket to read the problem and check its category, priority, status, and dates.
 
-I tested submitting tickets and leaving fields empty. I also used a second account to check that it couldn't see or open the first account's tickets.
+I also fixed a problem with the home page. Agents were seeing buttons meant for users, and clicking them caused an access error. Each account now goes to the right page after logging in. Users see their own home page, and agents see the ticket queue. I added separate login pages for users, agents, and admins.
+
+The application checks the account's role when a page is opened, even if someone types the address directly. At the moment, agents can read tickets but can't make changes to them yet.
 
 ## Next
 
-I'll work on the support agent pages so agents can take a ticket, change its status, and add notes and a solution.
+Next, I'll add a way for agents to take a ticket, change its status, add notes, and write down the solution. After that, I'll work on the admin pages and use Ollama for the local AI suggestions.
 
 ## Running the project
 
@@ -21,7 +24,7 @@ The project uses Java 17, Spring Boot, Thymeleaf, and MySQL 8.4.
 
 1. Download or clone the project.
 2. Run [database/setup.sql](database/setup.sql) in MySQL Workbench using an administrator account.
-3. For a new setup, create the database account below. Replace the password placeholder in Workbench with your own password.
+3. If you're setting it up for the first time, create the database account below. Replace the password placeholder in Workbench with your own password.
 
 ```sql
 CREATE USER 'ssimp_app'@'127.0.0.1'
@@ -32,7 +35,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE
 
 My database uses port `3307`. The connection settings are in `src/main/resources/application.properties`.
 
-Open PowerShell in the project folder, where `pom.xml` is saved, and run:
+Open PowerShell in the project folder where `pom.xml` is saved, and run:
 
 ```powershell
 $ssimpCredential = Get-Credential -UserName "ssimp_app" -Message "Enter your SSIMP database password"
@@ -40,4 +43,4 @@ $env:SSIMP_DB_PASSWORD = $ssimpCredential.GetNetworkCredential().Password
 .\mvnw.cmd spring-boot:run
 ```
 
-Enter the database password when asked. Once the app starts, open [localhost:8080/register](http://localhost:8080/register) to create an account. Use that account's email and password to log in.
+Enter the database password when asked. Once the app starts, open [localhost:8080/login](http://localhost:8080/login) to choose a login page. To create a user account, open [localhost:8080/register](http://localhost:8080/register). Use that account's email and password to log in.

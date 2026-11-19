@@ -1,0 +1,71 @@
+SSIMP - Separate sign-in pages and home pages
+
+WHAT CHANGED
+
+User sign-in: http://localhost:8080/login/user
+Agent sign-in: http://localhost:8080/login/agent
+Administrator sign-in: http://localhost:8080/login/admin
+Sign-in choices: http://localhost:8080/login
+
+Users go to their home page, with Submit a ticket and My tickets.
+Agents go straight to the ticket queue. Home returns them to that queue.
+Administrators have a separate home page; admin management features are
+still part of the later work.
+
+Each account keeps its existing role and password. The role saved for the
+account decides which area opens, even if someone uses a different sign-in
+page. Choosing a page does not change permissions.
+
+The old shared home page is no longer used. A direct link to a page for
+another role stays blocked, with a clearer message and a link back home.
+
+INSTALL
+
+1. Stop SSIMP with Ctrl+C in the PowerShell window running the app.
+2. Right-click this downloaded ZIP and choose Extract All.
+3. Open the extracted folder. Copy its src folder into:
+   C:\Users\AliHa\OneDrive\Documents\GitHub\ssimp
+   Paste directly into ssimp, beside pom.xml. Choose Replace the files in
+   the destination when asked. The update adds HomeController.java.
+4. In PowerShell, run:
+
+   cd "C:\Users\AliHa\OneDrive\Documents\GitHub\ssimp"
+   $ssimpCredential = Get-Credential -UserName "ssimp_app" -Message "Enter your SSIMP database password"
+   $env:SSIMP_DB_PASSWORD = $ssimpCredential.GetNetworkCredential().Password
+   .\mvnw.cmd clean spring-boot:run
+
+   Enter your MySQL password for ssimp_app when prompted. The build should
+   compile 17 main Java source files. Wait for Started SsimpApplication.
+   Keep PowerShell open while using the app.
+
+CHECK
+
+1. Open http://localhost:8080/login in your browser.
+2. If you are already signed in, log out first.
+3. Choose User sign in and use an existing USER account.
+   You should reach /user/home and see Submit a ticket and My tickets.
+   There should be no Agent queue link. Open My tickets to check it.
+4. Log out. Choose Support agent sign in and use an existing AGENT account.
+   You should reach /agent/tickets directly. Open a ticket to read it.
+   There should be no user ticket form or My tickets link.
+5. Click Home while signed in as the agent. It should return to the queue.
+6. Log out before switching to another account. An existing ADMIN account
+   should reach /admin/home after signing in.
+
+No database changes or new dependencies are needed. Keep your existing
+application.properties, Maven wrapper, and database. The ZIP includes only
+project source files, the unchanged pom.xml, and these instructions.
+
+CHECKS PERFORMED
+
+Twelve automated checks passed with a temporary H2 database. These covered
+sign-in with database accounts, role-based navigation, wrong passwords,
+disabled accounts, logout, CSRF protection, access restrictions, and the
+existing ticket queue and user ticket views. The sources were compiled
+with Java 21 targeting Java 17. The project's Java 17 setting is unchanged.
+The final check is running the update with your MySQL database and browser.
+
+NOVEMBER 1-15
+
+The queue is working. Ticket assignment, status changes, notes, and solution
+entry still need to be added; the full milestone is not complete yet.
