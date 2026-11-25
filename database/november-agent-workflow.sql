@@ -1,6 +1,3 @@
--- Run the WHOLE file in MySQL Workbench as your database administrator.
--- Use the same local server as SSIMP (your connection previously used port 3307).
--- This updates the existing ssimp database. It does not delete tickets or accounts.
 USE ssimp;
 
 DELIMITER $$
