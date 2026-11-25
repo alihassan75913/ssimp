@@ -26,13 +26,34 @@
         <h1 th:text="${ticket.title}"></h1>
     </div>
     <div class="details-layout">
+        <div class="ticket-sections">
         <section class="panel panel-padded description-panel">
             <h2>Description</h2>
             <p class="description" th:text="${ticket.description}"></p>
         </section>
+        <section class="panel panel-padded solution-panel" th:if="${showSolution and !#strings.isEmpty(ticket.solution)}">
+            <h2>Solution</h2>
+            <p class="description" th:text="${ticket.solution}"></p>
+        </section>
+        <section class="panel panel-padded" aria-labelledby="updates-heading">
+            <h2 id="updates-heading">Updates from support</h2>
+            <p class="muted" th:if="${#lists.isEmpty(notes)}">There are no updates to show yet.</p>
+            <ol class="note-list" th:unless="${#lists.isEmpty(notes)}">
+                <li class="ticket-note" th:each="note : ${notes}">
+                    <strong th:text="${note.author.fullName}"></strong>
+                    <p class="note-date" th:text="${#temporals.format(note.createdAt, 'yyyy-MM-dd HH:mm')}"></p>
+                    <p class="description" th:text="${note.noteText}"></p>
+                </li>
+            </ol>
+        </section>
+        </div>
         <aside class="panel panel-padded" aria-labelledby="summary-heading">
             <h2 id="summary-heading">Ticket summary</h2>
             <dl class="meta-list">
+                <div class="meta-item">
+                    <dt>Assigned agent</dt>
+                    <dd th:text="${ticket.assignedAgent != null ? ticket.assignedAgent.fullName : 'Not assigned yet'}"></dd>
+                </div>
                 <div class="meta-item">
                     <dt>Category</dt>
                     <dd th:text="${ticket.category.name}"></dd>

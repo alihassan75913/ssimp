@@ -28,17 +28,105 @@
         <p class="eyebrow">Support agent</p>
         <h1 th:text="${ticket.title}"></h1>
     </div>
+    <div class="alert success" th:if="${success}" th:text="${success}" role="status"></div>
+    <div class="alert error" th:if="${error}" role="alert">
+        <p th:text="${error}"></p>
+        <a th:href="@{/agent/tickets/{id}(id=${ticket.ticketId})}">Reload this ticket</a>
+    </div>
     <div class="details-layout">
+        <div class="ticket-sections">
         <section class="panel panel-padded description-panel">
             <h2>Description</h2>
             <p class="description" th:text="${ticket.description}"></p>
         </section>
+        <section class="panel panel-padded" aria-labelledby="work-heading">
+            <h2 id="work-heading">Work on this ticket</h2>
+            <div th:if="${canTake}">
+                <p class="muted">Take this ticket to start working on it. Your name will appear as the assigned agent.</p>
+                <form method="post" th:action="@{/agent/tickets/{id}/take(id=${ticket.ticketId})}">
+                    <button class="button" type="submit">Take ticket</button>
+                </form>
+            </div>
+            <p class="muted" th:if="${!canTake and !canEdit}"
+               th:text="${ticket.status.name() == 'CLOSED' ? 'This ticket is closed. Its notes and solution are kept below.' : 'Only the assigned agent can save updates to this ticket.'}"></p>
+            <form th:if="${canEdit}" method="post"
+                  th:action="@{/agent/tickets/{id}/update(id=${ticket.ticketId})}">
+                <input type="hidden" name="version" th:value="${editVersion}">
+                <div class="field-row">
+                    <div class="field">
+                        <label for="status">Status</label>
+                        <select id="status" name="status" required aria-describedby="status-help">
+                            <option th:each="choice : ${statuses}" th:value="${choice.name()}"
+                                    th:text="${#strings.replace(choice.name(), '_', ' ')}"
+                                    th:selected="${choice.name() == editStatus}"></option>
+                        </select>
+                        <p class="field-help" id="status-help">Save as Resolved before closing the ticket.</p>
+                    </div>
+                    <div class="field">
+                        <label for="priority">Priority</label>
+                        <select id="priority" name="priority" required>
+                            <option th:each="choice : ${priorities}" th:value="${choice.name()}"
+                                    th:text="${choice}" th:selected="${choice.name() == editPriority}"></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="note">Add a note</label>
+                    <textarea id="note" name="note" maxlength="2000" rows="4"
+                              th:text="${editNote}" aria-describedby="note-help"></textarea>
+                    <p id="note-help" class="field-help">Optional. Record what you checked or an update for the user. Maximum 2,000 characters.</p>
+                </div>
+                <div class="field">
+                    <label for="visibility">Who can see this note?</label>
+                    <select id="visibility" name="visibility">
+                        <option value="INTERNAL" th:selected="${editVisibility != 'USER'}">Support agents only</option>
+                        <option value="USER" th:selected="${editVisibility == 'USER'}">User and support agents</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="solution">Solution</label>
+                    <textarea id="solution" name="solution" maxlength="5000" rows="4"
+                              th:text="${editSolution}" aria-describedby="solution-help"></textarea>
+                    <p id="solution-help" class="field-help">Required to resolve or close the ticket. The user can read it once the ticket is resolved. Maximum 5,000 characters.</p>
+                </div>
+                <button class="button" type="submit">Save update</button>
+            </form>
+            <div th:if="${error != null and !canEdit and editStatus != null}" class="unsaved-text">
+                <h3>Your unsaved text</h3>
+                <p class="field-help">Copy this text before reloading the page.</p>
+                <h3>Note</h3><p class="description" th:text="${editNote}"></p>
+                <h3>Solution</h3><p class="description" th:text="${editSolution}"></p>
+            </div>
+        </section>
+        <section class="panel panel-padded" th:if="${!canEdit and !#strings.isEmpty(ticket.solution)}">
+            <h2>Solution</h2>
+            <p class="description" th:text="${ticket.solution}"></p>
+        </section>
+        <section class="panel panel-padded" aria-labelledby="notes-heading">
+            <h2 id="notes-heading">Ticket notes</h2>
+            <p class="muted" th:if="${#lists.isEmpty(notes)}">No notes have been added yet.</p>
+            <ol class="note-list" th:unless="${#lists.isEmpty(notes)}">
+                <li class="ticket-note" th:each="note : ${notes}">
+                    <div class="note-heading">
+                        <strong th:text="${note.author.fullName}"></strong>
+                        <span class="badge" th:text="${note.visibleToUser ? 'Visible to user' : 'Agents only'}"></span>
+                    </div>
+                    <p class="note-date" th:text="${#temporals.format(note.createdAt, 'yyyy-MM-dd HH:mm')}"></p>
+                    <p class="description" th:text="${note.noteText}"></p>
+                </li>
+            </ol>
+        </section>
+        </div>
         <aside class="panel panel-padded" aria-labelledby="summary-heading">
             <h2 id="summary-heading">Ticket summary</h2>
             <dl class="meta-list">
                 <div class="meta-item">
                     <dt>Submitted by</dt>
                     <dd th:text="${ticket.user.fullName}"></dd>
+                </div>
+                <div class="meta-item">
+                    <dt>Assigned agent</dt>
+                    <dd th:text="${ticket.assignedAgent != null ? ticket.assignedAgent.fullName : 'Unassigned'}"></dd>
                 </div>
                 <div class="meta-item">
                     <dt>Category</dt>

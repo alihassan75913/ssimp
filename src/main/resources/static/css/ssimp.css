@@ -1,4 +1,4 @@
-/* Shared styles for the five SSIMP pages. */
+/* Shared styles for SSIMP. */
 :root {
     --background: #f3f6fa;
     --surface: #ffffff;
@@ -185,3 +185,18 @@ dd { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
     .form-actions .button { flex: 1 1 100%; }
     .preview-notice a { display: inline-block; margin-top: 5px; }
 }
+
+/* Agent updates and notes on the ticket detail pages. */
+.ticket-sections { display: grid; gap: 24px; min-width: 0; }
+.muted { color: var(--muted); }
+.agent-queue { min-width: 1000px; }
+.note-list { list-style: none; margin: 0; padding: 0; }
+.ticket-note { padding: 20px 0; border-top: 1px solid var(--border); }
+.ticket-note:first-child { border-top: 0; padding-top: 4px; }
+.ticket-note:last-child { padding-bottom: 0; }
+.note-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.note-date { color: var(--muted); font-size: 13px; margin: 5px 0 10px; }
+.solution-panel { border-left: 4px solid #4e8061; }
+.alert p { margin-bottom: 8px; }
+.unsaved-text { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 20px; }
+.unsaved-text h3 { margin: 16px 0 6px; font-size: 16px; }

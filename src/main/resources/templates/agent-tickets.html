@@ -30,7 +30,7 @@
     </section>
     <div class="panel table-container" th:unless="${#lists.isEmpty(tickets)}"
          tabindex="0" role="region" aria-label="Support ticket queue">
-        <table>
+        <table class="agent-queue">
             <caption class="sr-only">Support tickets from all users, newest first</caption>
             <thead>
                 <tr>
@@ -39,6 +39,7 @@
                     <th scope="col">Category</th>
                     <th scope="col">Priority</th>
                     <th scope="col">Status</th>
+                    <th scope="col">Assigned agent</th>
                     <th scope="col">Last updated</th>
                 </tr>
             </thead>
@@ -55,6 +56,7 @@
                               th:text="${ticket.priority}"></span></td>
                     <td><span class="badge" th:classappend="${'status-' + ticket.status}"
                               th:text="${#strings.replace(ticket.status, '_', ' ')}"></span></td>
+                    <td th:text="${ticket.assignedAgent != null ? ticket.assignedAgent.fullName : 'Unassigned'}"></td>
                     <td class="date-cell"
                         th:text="${#temporals.format(ticket.updatedAt, 'yyyy-MM-dd HH:mm')}"></td>
                 </tr>

@@ -37,7 +37,7 @@ public class SecurityConfig {
             .formLogin(form -> form
                 .loginPage("/login")
                 .loginProcessingUrl("/login")
-                
+            
                 .defaultSuccessUrl("/", true)
                 .failureHandler((request, response, exception) -> {
                     String area = request.getParameter("loginArea");

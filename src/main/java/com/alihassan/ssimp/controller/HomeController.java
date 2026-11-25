@@ -12,6 +12,7 @@ public class HomeController {
     @GetMapping({"/", "/index.html"})
     public String home(Authentication authentication) {
        
+        // not from the sign-in page the person selected.
         if (hasRole(authentication, "AGENT")) {
             return "redirect:/agent/tickets";
         }

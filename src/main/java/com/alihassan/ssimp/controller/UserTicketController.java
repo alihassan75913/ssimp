@@ -17,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.bind.annotation.PathVariable;
 import com.alihassan.ssimp.repository.SuggestionRepository;
+import com.alihassan.ssimp.repository.TicketNoteRepository;
 
 @Controller
 public class UserTicketController {
@@ -25,17 +26,20 @@ public class UserTicketController {
 private final TicketRepository ticketRepository;
 private final UserRepository userRepository;
 private final SuggestionRepository suggestionRepository;
+private final TicketNoteRepository noteRepository;
 
 public UserTicketController(
         CategoryRepository categoryRepository,
         TicketRepository ticketRepository,
         UserRepository userRepository,
-        SuggestionRepository suggestionRepository) {
+        SuggestionRepository suggestionRepository,
+        TicketNoteRepository noteRepository) {
 
     this.categoryRepository = categoryRepository;
     this.ticketRepository = ticketRepository;
     this.userRepository = userRepository;
     this.suggestionRepository = suggestionRepository;
+    this.noteRepository = noteRepository;
 }
     @GetMapping("/user/tickets")
 public String showMyTickets(Principal principal, Model model) {
@@ -71,6 +75,11 @@ public String showTicketDetails(
                     new ResponseStatusException(HttpStatus.NOT_FOUND));
 
     model.addAttribute("ticket", ticket);
+    
+    model.addAttribute("notes",
+            noteRepository.findByTicket_TicketIdAndVisibleToUserTrueOrderByCreatedAtAscNoteIdAsc(ticketId));
+    model.addAttribute("showSolution",
+            ticket.getStatus() == Ticket.Status.RESOLVED || ticket.getStatus() == Ticket.Status.CLOSED);
     return "ticket-details";
 }
     @GetMapping("/user/tickets/new")
