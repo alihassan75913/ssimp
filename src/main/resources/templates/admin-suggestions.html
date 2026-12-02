@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troubleshooting steps | SSIMP</title>
+    <link rel="stylesheet" th:href="@{/css/ssimp.css}">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+    <div class="shell header-inner">
+        <a th:href="@{/admin/home}" class="brand"><span class="brand-name">SSIMP</span><span class="brand-caption">Service support</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a th:href="@{/admin/home}">Home</a>
+            <a th:href="@{/admin/accounts}">Accounts</a>
+            <a th:href="@{/admin/categories}">Categories</a>
+            <a th:href="@{/admin/suggestions}" aria-current="page">Troubleshooting steps</a>
+        </nav>
+        <div class="header-actions"><a th:href="@{/logout}" class="button button-quiet">Log out</a></div>
+    </div>
+</header>
+<main id="main-content" class="shell page">
+    <div class="page-heading heading-row">
+        <div>
+            <p class="eyebrow">Administrator</p>
+            <h1>Troubleshooting steps</h1>
+            <p>Users see these checks when they choose a category on the ticket form.</p>
+        </div>
+        <a th:href="@{/admin/suggestions/new}" class="button">Add step</a>
+    </div>
+    <p th:if="${success != null}" th:text="${success}" class="alert success" role="status"></p>
+    <p th:if="${error != null}" th:text="${error}" class="alert error" role="alert"></p>
+    <section th:if="${#lists.isEmpty(suggestions)}" class="panel empty-state">
+        <h2>No troubleshooting steps yet</h2>
+        <p>Add a few checks that users can try before submitting a ticket.</p>
+    </section>
+    <div th:unless="${#lists.isEmpty(suggestions)}" class="panel table-container" role="region" aria-label="Troubleshooting step list" tabindex="0">
+        <table class="admin-table">
+            <thead><tr><th scope="col">Category</th><th scope="col">Step</th><th scope="col">Instruction</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+                <tr th:each="suggestion : ${suggestions}">
+                    <td th:text="${suggestion.category.name}" class="category-name"></td>
+                    <td th:text="${suggestion.stepNumber}"></td>
+                    <td th:text="${suggestion.instruction}" class="instruction-cell"></td>
+                    <td class="admin-table-action"><a th:href="@{/admin/suggestions/{id}/edit(id=${suggestion.suggestionId})}" class="button button-secondary" th:attr="aria-label=${'Edit ' + suggestion.category.name + ' step ' + suggestion.stepNumber}">Edit</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer class="shell site-footer">
+    <span>SSIMP</span>
+    <span>Smart Service Support and Issue Management Platform</span>
+</footer>
+</body>
+</html>

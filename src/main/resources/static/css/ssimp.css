@@ -1,4 +1,3 @@
-/* Shared styles for SSIMP. */
 :root {
     --background: #f3f6fa;
     --surface: #ffffff;
@@ -186,7 +185,6 @@ dd { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
     .preview-notice a { display: inline-block; margin-top: 5px; }
 }
 
-/* Agent updates and notes on the ticket detail pages. */
 .ticket-sections { display: grid; gap: 24px; min-width: 0; }
 .muted { color: var(--muted); }
 .agent-queue { min-width: 1000px; }
@@ -200,3 +198,28 @@ dd { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
 .alert p { margin-bottom: 8px; }
 .unsaved-text { margin-top: 20px; border-top: 1px solid var(--border); padding-top: 20px; }
 .unsaved-text h3 { margin: 16px 0 6px; font-size: 16px; }
+
+.admin-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.admin-actions .button { margin-top: auto; }
+.admin-form-width { max-width: 760px; }
+.admin-note { max-width: 900px; color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+.admin-table { min-width: 720px; }
+.category-table { min-width: 320px; }
+.admin-table-action { width: 120px; }
+.account-name, .category-name { font-weight: 650; overflow-wrap: anywhere; }
+.account-email { max-width: 280px; overflow-wrap: anywhere; }
+.instruction-cell { min-width: 260px; max-width: 560px; overflow-wrap: anywhere; }
+.account-active { color: #28603d; background: #e7f5ec; }
+.account-inactive { color: #765300; background: #fff4d7; }
+.inline-form { margin: 0; }
+@media (max-width: 900px) {
+    .admin-actions { grid-template-columns: 1fr; }
+}
+
+.suggestion-source { margin: 18px 0 0; color: var(--blue); font-size: 13px; font-weight: 700; }
+.ai-controls { margin-top: 24px; padding-top: 22px; border-top: 1px solid #c9d9ed; }
+.ai-controls > p:first-child { color: #425c7a; font-size: 14px; }
+.ai-controls .button + .button { margin-top: 10px; }
+.ai-controls .field-help { margin-top: 12px; }
+.button:disabled { opacity: .65; cursor: wait; }
+#ai-advice-note { margin-bottom: 18px; }

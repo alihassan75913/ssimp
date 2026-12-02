@@ -8,4 +8,11 @@ public interface SuggestionRepository
         extends JpaRepository<Suggestion, Long> {
 
     List<Suggestion> findAllByOrderByStepNumberAsc();
+
+    List<Suggestion> findByCategory_CategoryIdOrderByStepNumberAscSuggestionIdAsc(Long categoryId);
+
+    List<Suggestion> findAllByOrderByCategory_NameAscStepNumberAscSuggestionIdAsc();
+
+    boolean existsByCategory_CategoryIdAndStepNumberAndSuggestionIdNot(
+            Long categoryId, Integer stepNumber, Long suggestionId);
 }

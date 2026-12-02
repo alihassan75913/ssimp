@@ -76,7 +76,6 @@ public class AgentTicketController {
         } catch (OptimisticLockingFailureException exception) {
             model.addAttribute("error", "This ticket changed while you were saving. Copy any text you want to keep, then reload the ticket.");
         }
-        // Keep the entered text when validation fails.
         model.addAttribute("editVersion", version);
         model.addAttribute("editStatus", status);
         model.addAttribute("editPriority", priority);

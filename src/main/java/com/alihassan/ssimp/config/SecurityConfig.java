@@ -1,11 +1,16 @@
 package com.alihassan.ssimp.config;
 
+import com.alihassan.ssimp.model.User;
+import com.alihassan.ssimp.repository.UserRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authorization.AuthorizationDecision;
+import org.springframework.security.authorization.AuthorizationManager;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
 
 @Configuration
 public class SecurityConfig {
@@ -16,7 +21,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+    public SecurityFilterChain securityFilterChain(HttpSecurity http, UserRepository userRepository)
             throws Exception {
 
         http
@@ -29,15 +34,14 @@ public class SecurityConfig {
                     "/css/**",
                     "/js/**"
                 ).permitAll()
-                .requestMatchers("/admin/**").hasRole("ADMIN")
-                .requestMatchers("/agent/**").hasRole("AGENT")
-                .requestMatchers("/user/**").hasRole("USER")
+                .requestMatchers("/admin/**").access(activeRole(userRepository, User.Role.ADMIN))
+                .requestMatchers("/agent/**").access(activeRole(userRepository, User.Role.AGENT))
+                .requestMatchers("/user/**").access(activeRole(userRepository, User.Role.USER))
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form
                 .loginPage("/login")
                 .loginProcessingUrl("/login")
-            
                 .defaultSuccessUrl("/", true)
                 .failureHandler((request, response, exception) -> {
                     String area = request.getParameter("loginArea");
@@ -70,5 +74,20 @@ public class SecurityConfig {
             );
 
         return http.build();
+    }
+
+    private AuthorizationManager<RequestAuthorizationContext> activeRole(
+            UserRepository userRepository, User.Role role) {
+        return (authentication, context) -> {
+            var signedIn = authentication.get();
+            boolean allowed = signedIn != null && signedIn.isAuthenticated()
+                    && signedIn.getAuthorities().stream().anyMatch(authority ->
+                            authority.getAuthority().equals("ROLE_" + role.name()))
+                    && userRepository.findByEmail(signedIn.getName())
+                            .filter(User::isActive)
+                            .filter(account -> account.getRole() == role)
+                            .isPresent();
+            return new AuthorizationDecision(allowed);
+        };
     }
 }

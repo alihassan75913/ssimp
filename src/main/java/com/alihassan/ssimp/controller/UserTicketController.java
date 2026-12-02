@@ -75,7 +75,6 @@ public String showTicketDetails(
                     new ResponseStatusException(HttpStatus.NOT_FOUND));
 
     model.addAttribute("ticket", ticket);
-    
     model.addAttribute("notes",
             noteRepository.findByTicket_TicketIdAndVisibleToUserTrueOrderByCreatedAtAscNoteIdAsc(ticketId));
     model.addAttribute("showSolution",

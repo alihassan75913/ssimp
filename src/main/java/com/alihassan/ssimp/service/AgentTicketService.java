@@ -64,12 +64,9 @@ public class AgentTicketService {
         if (ticket.getStatus() == Ticket.Status.RESOLVED || ticket.getStatus() == Ticket.Status.CLOSED) {
             throw new IllegalArgumentException("You can only take a new ticket or a ticket that is in progress.");
         }
-
-        // The signed-in account supplies the agent ID, not a form field.
         ticket.setAssignedAgent(agent);
         ticket.setStatus(Ticket.Status.IN_PROGRESS);
         ticket.setUpdatedAt(LocalDateTime.now());
-        // @Version prevents two agents from taking the same ticket at once.
         ticketRepository.saveAndFlush(ticket);
     }
 
@@ -126,6 +123,5 @@ public class AgentTicketService {
             noteRepository.save(new TicketNote(ticket, agent, note,
                     "USER".equals(visibility), now));
         }
-        // The ticket and optional note are saved together in this transaction.
     }
 }

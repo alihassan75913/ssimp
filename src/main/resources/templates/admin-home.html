@@ -4,23 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Administrator home | SSIMP</title>
-    <link rel="stylesheet" href="/css/ssimp.css" th:href="@{/css/ssimp.css}">
+    <link rel="stylesheet" th:href="@{/css/ssimp.css}">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
     <div class="shell header-inner">
-        <a href="/" class="brand"><span class="brand-name">SSIMP</span><span class="brand-caption">Service support</span></a>
-        <nav class="main-nav" aria-label="Main navigation"><a href="/admin/home" aria-current="page">Home</a></nav>
-        <div class="header-actions"><a href="/logout" class="button button-quiet">Log out</a></div>
+        <a th:href="@{/admin/home}" class="brand"><span class="brand-name">SSIMP</span><span class="brand-caption">Service support</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a th:href="@{/admin/home}" aria-current="page">Home</a>
+            <a th:href="@{/admin/accounts}">Accounts</a>
+            <a th:href="@{/admin/categories}">Categories</a>
+            <a th:href="@{/admin/suggestions}">Troubleshooting steps</a>
+        </nav>
+        <div class="header-actions"><a th:href="@{/logout}" class="button button-quiet">Log out</a></div>
     </div>
 </header>
 <main id="main-content" class="shell page">
     <section class="welcome-panel">
         <p class="eyebrow">Administrator</p>
         <h1>Administrator home</h1>
-        <p>You are signed in with an administrator account.</p>
+        <p>Manage account access and the troubleshooting steps users see before submitting a ticket.</p>
     </section>
+    <div class="action-grid admin-actions">
+        <section class="panel action-card">
+            <span class="card-label">Account access</span>
+            <h2>Accounts</h2>
+            <p>Activate or deactivate user and support agent accounts.</p>
+            <a th:href="@{/admin/accounts}" class="button">Manage accounts</a>
+        </section>
+        <section class="panel action-card">
+            <span class="card-label">Ticket categories</span>
+            <h2>Categories</h2>
+            <p>Add a category or update a name shown on the ticket form.</p>
+            <a th:href="@{/admin/categories}" class="button button-secondary">Manage categories</a>
+        </section>
+        <section class="panel action-card">
+            <span class="card-label">Help before submitting</span>
+            <h2>Troubleshooting steps</h2>
+            <p>Write and update the suggested checks for each category.</p>
+            <a th:href="@{/admin/suggestions}" class="button button-secondary">Manage steps</a>
+        </section>
+    </div>
 </main>
 <footer class="shell site-footer">
     <span>SSIMP</span>

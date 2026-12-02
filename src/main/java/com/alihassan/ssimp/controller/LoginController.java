@@ -44,8 +44,6 @@ public class LoginController {
         model.addAttribute("introText", introText);
         return "login";
     }
-
-    
     @GetMapping("/logout")
     public String logout() {
         return "logout";

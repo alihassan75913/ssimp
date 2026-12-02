@@ -24,7 +24,7 @@
     <p th:if="${success != null}" th:text="${success}" class="alert success" role="status"></p>
 <p th:if="${error != null}" th:text="${error}" class="alert error" role="alert"></p>
     <div class="request-layout">
-        <form class="panel panel-padded" th:action="@{/user/tickets}" method="post">
+        <form id="ticket-form" class="panel panel-padded" th:action="@{/user/tickets}" method="post">
             <p class="required-note">All fields are required.</p>
             <div class="field">
                 <label for="title">Title</label>
@@ -60,14 +60,24 @@
         <aside class="help-panel" aria-labelledby="suggestions-heading">
             <p class="eyebrow">Quick checks</p>
             <h2 id="suggestions-heading">Try these steps</h2>
+            <ul id="saved-suggestion-data" hidden>
+                <li th:each="suggestion : ${suggestions}" th:attr="data-category-id=${suggestion.category.categoryId}" th:text="${suggestion.instruction}"></li>
+            </ul>
             <div id="suggestions-box" hidden>
-                <ol id="suggestion-list">
-        <li th:each="suggestion : ${suggestions}" th:attr="data-category-id=${suggestion.category.categoryId}" th:text="${suggestion.instruction}" hidden>
-        </li>
-    </ol>
+                <p id="suggestion-source" class="suggestion-source">Saved category steps</p>
+                <ol id="suggestion-list"></ol>
+                <p id="ai-advice-note" class="field-help" hidden>AI suggestions may be incorrect. Skip any step you are unsure about and include the problem in your ticket.</p>
                 <p class="help-footer">If the problem continues, submit your ticket.</p>
             </div>
-            <p class="suggestions-empty">Choose a category to see the suggested steps.</p>
+            <p class="suggestions-empty">Choose a category to see the saved steps.</p>
+            <div class="ai-controls">
+                <p>Enter a title and description to get suggestions for your issue.</p>
+                <button type="button" id="get-ai-suggestions" class="button button-wide" th:attr="data-url=@{/user/tickets/suggestions}">Get AI suggestions</button>
+                <button type="button" id="show-saved-steps" class="button button-secondary button-wide" hidden>Show saved steps</button>
+                <p id="ai-status" class="field-help" role="status" aria-live="polite" aria-atomic="true"></p>
+                <p id="ai-timing" class="field-help" hidden></p>
+            </div>
+            <noscript><p>Suggestions need JavaScript. You can still fill in the form and submit your ticket.</p></noscript>
         </aside>
     </div>
 </main>
@@ -75,30 +85,6 @@
     <span>SSIMP</span>
     <span>Smart Service Support and Issue Management Platform</span>
 </footer>
-<script>
-    const categorySelect = document.getElementById("categoryId");
-    const suggestionsBox = document.getElementById("suggestions-box");
-    const suggestionItems = document.querySelectorAll("#suggestion-list li");
-
-    function updateSuggestions() {
-        let hasSuggestions = false;
-
-        suggestionItems.forEach(function (item) {
-            const matchesCategory =
-                item.dataset.categoryId === categorySelect.value;
-
-            item.hidden = !matchesCategory;
-
-            if (matchesCategory) {
-                hasSuggestions = true;
-            }
-        });
-
-        suggestionsBox.hidden = !hasSuggestions;
-    }
-
-    categorySelect.addEventListener("change", updateSuggestions);
-    updateSuggestions();
-</script>
+<script th:src="@{/js/ticket-suggestions.js}" defer></script>
 </body>
 </html>

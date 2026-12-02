@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | SSIMP</title>
+    <link rel="stylesheet" th:href="@{/css/ssimp.css}">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+    <div class="shell header-inner">
+        <a th:href="@{/admin/home}" class="brand"><span class="brand-name">SSIMP</span><span class="brand-caption">Service support</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a th:href="@{/admin/home}">Home</a>
+            <a th:href="@{/admin/accounts}">Accounts</a>
+            <a th:href="@{/admin/categories}" aria-current="page">Categories</a>
+            <a th:href="@{/admin/suggestions}">Troubleshooting steps</a>
+        </nav>
+        <div class="header-actions"><a th:href="@{/logout}" class="button button-quiet">Log out</a></div>
+    </div>
+</header>
+<main id="main-content" class="shell page">
+    <div class="page-heading heading-row">
+        <div>
+            <p class="eyebrow">Administrator</p>
+            <h1>Categories</h1>
+            <p>These names appear on the ticket form and saved tickets.</p>
+        </div>
+        <a th:href="@{/admin/categories/new}" class="button">Add category</a>
+    </div>
+    <p th:if="${success != null}" th:text="${success}" class="alert success" role="status"></p>
+    <p th:if="${error != null}" th:text="${error}" class="alert error" role="alert"></p>
+    <section th:if="${#lists.isEmpty(categories)}" class="panel empty-state">
+        <h2>No categories yet</h2>
+        <p>Add a category so users can choose the type of problem they need help with.</p>
+    </section>
+    <div th:unless="${#lists.isEmpty(categories)}" class="panel table-container" role="region" aria-label="Category list" tabindex="0">
+        <table class="category-table">
+            <thead><tr><th scope="col">Category name</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+                <tr th:each="category : ${categories}">
+                    <td class="category-name" th:text="${category.name}"></td>
+                    <td class="admin-table-action"><a th:href="@{/admin/categories/{id}/edit(id=${category.categoryId})}" class="button button-secondary" th:attr="aria-label=${'Edit ' + category.name}">Edit</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer class="shell site-footer">
+    <span>SSIMP</span>
+    <span>Smart Service Support and Issue Management Platform</span>
+</footer>
+</body>
+</html>

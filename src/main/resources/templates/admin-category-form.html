@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category | SSIMP</title>
+    <link rel="stylesheet" th:href="@{/css/ssimp.css}">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+    <div class="shell header-inner">
+        <a th:href="@{/admin/home}" class="brand"><span class="brand-name">SSIMP</span><span class="brand-caption">Service support</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a th:href="@{/admin/home}">Home</a>
+            <a th:href="@{/admin/accounts}">Accounts</a>
+            <a th:href="@{/admin/categories}" aria-current="page">Categories</a>
+            <a th:href="@{/admin/suggestions}">Troubleshooting steps</a>
+        </nav>
+        <div class="header-actions"><a th:href="@{/logout}" class="button button-quiet">Log out</a></div>
+    </div>
+</header>
+<main id="main-content" class="shell page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a th:href="@{/admin/categories}">Categories</a><span aria-hidden="true">/</span><span th:text="${pageTitle}"></span></nav>
+    <div class="page-heading">
+        <p class="eyebrow">Administrator</p>
+        <h1 th:text="${pageTitle}"></h1>
+        <p th:if="${categoryId == null}">The new category will be available on the ticket form.</p>
+        <p th:unless="${categoryId == null}">Changing the name also updates how this category appears on existing tickets.</p>
+    </div>
+    <div class="admin-form-width">
+    <p th:if="${success != null}" th:text="${success}" class="alert success" role="status"></p>
+    <p th:if="${error != null}" th:text="${error}" class="alert error" role="alert"></p>
+        <form class="panel panel-padded" th:action="${categoryId == null} ? @{/admin/categories} : @{/admin/categories/{id}(id=${categoryId})}" method="post">
+            <div class="field">
+                <label for="name">Category name</label>
+                <input type="text" id="name" name="name" maxlength="100" th:value="${name}" aria-describedby="name-help" required>
+                <p id="name-help" class="field-help">Use a short name, such as Printer or Internet. Maximum 100 characters.</p>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="button">Save category</button>
+                <a th:href="@{/admin/categories}" class="button button-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+<footer class="shell site-footer">
+    <span>SSIMP</span>
+    <span>Smart Service Support and Issue Management Platform</span>
+</footer>
+</body>
+</html>
